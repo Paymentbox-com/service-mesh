@@ -1,10 +1,10 @@
-# service-mesh-go
+# service-mesh/go
 
 This library implements the Service Mesh API Specification v0.5.0.
 
-service-mesh-go is the Go contract for the
-[Service Mesh API Specification](https://github.com/Paymentbox-com/service-mesh-api).
-It is the module `github.com/Paymentbox-com/service-mesh-go`, with one package,
+`service-mesh/go` is the Go contract for the
+[Service Mesh API Specification](../spec/).
+It is the module `github.com/Paymentbox-com/service-mesh/go`, with one package,
 `mesh`. It holds what every transport and every caller must agree on,
 and nothing that moves bytes. Transports are separate modules that depend on it
 and implement `Client` and `Runtime`.
@@ -12,11 +12,11 @@ and implement `Client` and `Runtime`.
 ## Install
 
 ```sh
-go get github.com/Paymentbox-com/service-mesh-go
+go get github.com/Paymentbox-com/service-mesh/go
 ```
 
 ```go
-import "github.com/Paymentbox-com/service-mesh-go/mesh"
+import "github.com/Paymentbox-com/service-mesh/go/mesh"
 ```
 
 Requires Go 1.26 or newer. The module has no dependencies.
@@ -49,7 +49,7 @@ A transport that implements `Client` and `Runtime` according to the specificatio
 types defined here.
 
 ```go
-import "github.com/Paymentbox-com/service-mesh-go/mesh"
+import "github.com/Paymentbox-com/service-mesh/go/mesh"
 
 var target = mesh.Target{Segments: []string{"accounts", "lookup"}, Kind: mesh.KindRoute}
 
@@ -72,5 +72,5 @@ just test       # tests only
 
 A release is a tag. `just bump patch`, `just bump minor`, or `just bump major`
 raises the version in `VERSION` and commits that file. After the commit is
-pushed and passes CI, `just release` tags the commit with it, pushes the tag,
+pushed and passes CI, `just release` tags the commit `go/vX.Y.Z`, pushes the tag,
 and has the Go module proxy fetch it.

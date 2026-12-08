@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.authors = ["Bryant Morrill", "Paymentbox"]
   spec.email = ["bryantreadmorrill@gmail.com"]
   spec.summary = "Ruby contract for the Service Mesh API Specification"
-  spec.homepage = "https://github.com/Paymentbox-com/service-mesh-ruby"
+  spec.homepage = "https://github.com/Paymentbox-com/service-mesh/tree/main/ruby"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 3.3"
 

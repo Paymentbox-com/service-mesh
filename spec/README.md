@@ -200,17 +200,17 @@ described under [Metadata](#metadata). Each implementation should document what 
 
 ## Implementations
 
-- Go contract: [service-mesh-go](https://github.com/Paymentbox-com/service-mesh-go), module `github.com/Paymentbox-com/service-mesh-go`, imported as `github.com/Paymentbox-com/service-mesh-go/mesh`.
-- Go transport over NATS: [service-mesh-nats-go](https://github.com/Paymentbox-com/service-mesh-nats-go), module `github.com/Paymentbox-com/service-mesh-nats-go`, package `nats`.
-- Ruby contract: [service-mesh-ruby](https://github.com/Paymentbox-com/service-mesh-ruby), gem `service_mesh`, module `ServiceMesh`, with a conformance suite transports run.
-- Ruby transport over NATS: [service-mesh-nats-ruby](https://github.com/Paymentbox-com/service-mesh-nats-ruby), gem `service_mesh_nats`.
+- Go contract: [service-mesh/go](../go/), module `github.com/Paymentbox-com/service-mesh/go`, imported as `github.com/Paymentbox-com/service-mesh/go/mesh`.
+- Go transport over NATS: [service-mesh-nats/go](https://github.com/Paymentbox-com/service-mesh-nats/tree/main/go), module `github.com/Paymentbox-com/service-mesh-nats/go`, package `nats`.
+- Ruby contract: [service-mesh/ruby](../ruby/), gem `service_mesh`, module `ServiceMesh`, with a conformance suite transports run.
+- Ruby transport over NATS: [service-mesh-nats/ruby](https://github.com/Paymentbox-com/service-mesh-nats/tree/main/ruby), gem `service_mesh_nats`.
 
 Registering an endpoint and making a request looks like this in each.
 
 ```go
 import (
-    "github.com/Paymentbox-com/service-mesh-go/mesh"
-    "github.com/Paymentbox-com/service-mesh-nats-go/nats"
+    "github.com/Paymentbox-com/service-mesh/go/mesh"
+    "github.com/Paymentbox-com/service-mesh-nats/go/nats"
 )
 
 echo := mesh.Target{Segments: []string{"demo", "echo"}, Kind: mesh.KindRoute}
@@ -246,9 +246,9 @@ reply = runtime.client.request(ServiceMesh::Message.new(target: echo, payload: "
 
 A protocol layer builds on this contract and generates the code applications call, leaving the transport to an implementation above.
 
-- Proto Service Mesh API: [proto-service-mesh-api](https://github.com/Paymentbox-com/proto-service-mesh-api), the specification and the generator `proto-service-mesh-gen`, which compiles protobuf service definitions into `Targets`, `Endpoints`, `Subscribers`, and clients against this contract.
-- Go library: [proto-service-mesh-go](https://github.com/Paymentbox-com/proto-service-mesh-go), module `github.com/Paymentbox-com/proto-service-mesh-go`, package `protomesh`.
-- Ruby library: [proto-service-mesh-ruby](https://github.com/Paymentbox-com/proto-service-mesh-ruby), gem `proto_service_mesh`.
+- Proto Service Mesh API: [proto-service-mesh](https://github.com/Paymentbox-com/proto-service-mesh), the specification in `spec/` and the generator `proto-service-mesh-gen` in `generator/`, which compiles protobuf service definitions into `Targets`, `Endpoints`, `Subscribers`, and clients against this contract.
+- Go library: [proto-service-mesh/go](https://github.com/Paymentbox-com/proto-service-mesh/tree/main/go), module `github.com/Paymentbox-com/proto-service-mesh/go`, package `protomesh`.
+- Ruby library: [proto-service-mesh/ruby](https://github.com/Paymentbox-com/proto-service-mesh/tree/main/ruby), gem `proto_service_mesh`.
 
 ## Development
 
@@ -260,4 +260,4 @@ just check      # relative links and anchors in the Markdown files
 `just links` also checks external links. A release is a tag. `just bump patch`,
 `just bump minor`, or `just bump major` raises the version in `VERSION` and
 commits that file. After the commit is pushed and passes CI, `just release`
-tags the commit with it and pushes the tag.
+tags the commit `spec/vX.Y.Z` and pushes the tag.

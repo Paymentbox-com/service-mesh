@@ -4,7 +4,7 @@
 // the reserved metadata keys, and three errors. It has no dependencies.
 //
 // Transports are separate modules that import this package and implement
-// Runtime and Client. The first is service-mesh-nats-go.
+// Runtime and Client.
 //
 // A runtime moves bytes. Encoding and decoding a payload belong to the layer
 // above this package. A runtime never inspects, decodes, or transforms a

@@ -1,9 +1,9 @@
-# service-mesh-ruby
+# service-mesh/ruby
 
 This library implements the Service Mesh API Specification v0.5.0.
 
-service-mesh-ruby is the Ruby contract for the
-[Service Mesh API Specification](https://github.com/Paymentbox-com/service-mesh-api).
+`service-mesh/ruby` is the Ruby contract for the
+[Service Mesh API Specification](../spec/).
 It is packaged as the gem `service_mesh`. It holds what every transport and every
 caller must agree on, and nothing that moves bytes. Transports are separate
 gems that depend on it and implement `Client` and `Runtime`.
