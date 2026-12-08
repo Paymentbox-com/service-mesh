@@ -66,7 +66,7 @@ func lookup(ctx context.Context, c mesh.Client, id string) ([]byte, error) {
 
 ```
 mise install
-just check      # format, vet, test, vulnerability scan, lint
+just check      # format check, vet, test, vulnerability scan, lint
 just test       # tests only
 ```
 

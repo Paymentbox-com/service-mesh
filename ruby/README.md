@@ -121,6 +121,9 @@ just check      # lint, test, build
 just test       # tests only
 ```
 
-Releasing is described in [publishing.md](publishing.md). `just bump patch`,
-`just bump minor`, or `just bump major` raises the version in
-`lib/service_mesh/version.rb` and commits that file.
+A release is a tag and a gem. `just bump patch`, `just bump minor`, or
+`just bump major` raises the version in `lib/service_mesh/version.rb` and commits
+that file. After the commit is pushed and passes CI, `just release` tags the
+commit `ruby/vX.Y.Z`, builds the gem, and pushes it to rubygems.org.
+[Publishing](docs/publishing.md) covers the one-time setup and retrying a failed
+push.
