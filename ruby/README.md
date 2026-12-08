@@ -1,6 +1,6 @@
 # service-mesh/ruby
 
-This library implements the Service Mesh API Specification v0.5.0.
+This library implements the Service Mesh API Specification v0.5.1.
 
 `service-mesh/ruby` is the Ruby contract for the
 [Service Mesh API Specification](../spec/).

@@ -1,6 +1,6 @@
 # service-mesh/go
 
-This library implements the Service Mesh API Specification v0.5.0.
+This library implements the Service Mesh API Specification v0.5.1.
 
 `service-mesh/go` is the Go contract for the
 [Service Mesh API Specification](../spec/).
